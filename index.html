@@ -19,14 +19,14 @@
   <link rel="stylesheet" href="arcade.css?v=1.0.0">
   <link rel="stylesheet" href="sessions.css?v=1.0.0">
   <link rel="stylesheet" href="ai.css?v=1.0.0">
-  <link rel="stylesheet" href="upland-nebula.css?v=2.8.0">
+  <link rel="stylesheet" href="upland-nebula.css?v=2.8.0">\n  <link rel="stylesheet" href="upland-reframe.css?v=3.0.0">
   <link rel="stylesheet" href="https://unpkg.com/@majidh1/jalalidatepicker@1.0.0/dist/jalalidatepicker.min.css">
   
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2';this.onerror=function(){document.body.innerHTML='<main style=&quot;max-width:520px;margin:15vh auto;padding:24px;font:16px sans-serif;text-align:center;direction:rtl;color:#17243b&quot;><h2>اتصال به سرویس برنامه برقرار نشد</h2><p>اتصال اینترنت یا دسترسی به سرویس بارگذاری کتابخانه را بررسی کنید و صفحه را دوباره باز کنید.</p></main>'}"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script defer src="https://unpkg.com/@majidh1/jalalidatepicker@1.0.0/dist/jalalidatepicker.min.js"></script>
   <script>window.addEventListener("error",function(e){if(e.target&&e.target.src&&e.target.src.includes("xlsx.full.min.js")&&!window.XLSX){var s=document.createElement("script");s.src="https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js";document.head.appendChild(s)}},true);</script>
-  <script defer src="app.js?v=2.8.0"></script>
+  <script defer src="app.js?v=3.0.0"></script>
   <script defer src="planner-edit.js?v=1.3.3"></script>
   <script defer src="stickers.js?v=1.0.1"></script>
   <script defer src="experience.js?v=2.5.20"></script><script defer src="arcade.js?v=1.0.0"></script><script defer src="messenger.js?v=1.2.0"></script>
@@ -139,40 +139,12 @@
     </aside>
 
     <main class="main">
-      <header class="topbar"><div class="topbar-title"><p class="eyebrow">UPLAND / PERSONAL WORKSPACE</p><div class="topbar-title-row"><h1 id="page-title">امروز</h1></div></div><div class="topbar-actions"><div class="notification-center"><button id="notification-toggle" class="notification-toggle" type="button" aria-label="باز کردن اعلان‌ها" aria-expanded="false"><svg class="notification-bell-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><span id="notification-count" class="notification-count hidden">۰</span></button><section id="notification-panel" class="notification-panel hidden" aria-label="فهرست اعلان‌ها"><div class="notification-panel-head"><b>اعلان‌ها</b><button id="notification-mark-read" type="button">خواندن همه</button></div><div id="notification-list" class="notification-list"><p class="notification-empty">هنوز اعلانی دریافت نکرده‌ای.</p></div></section></div><div class="date-pill" id="today-date"></div></div></header>
-      <section id="page-today" class="page upland-home">
-  <div class="home-welcome">
-    <div class="home-welcome-copy">
-      <span class="home-overline"><i></i> UPLAND / YOUR STUDY SPACE</span>
-      <h2 id="welcome-title">امروز رو بساز.</h2>
-      <p id="welcome-mood">قدم‌به‌قدم جلو برو؛ برنامه‌ات همین‌جاست.</p>
-      <div class="home-welcome-tags"><span>فضای شخصی تو</span><span>برنامه‌ریزی هوشمند</span></div>
-    </div>
-    <div class="home-progress-card">
-      <div class="home-progress-head"><span>پیشرفت امروز</span><strong id="today-percent">۰٪</strong></div>
-      <div id="today-ring" class="home-progress-track"><i></i></div>
-      <small>هر کار کوچک، یک قدم جلوتر</small>
-      <div class="home-progress-orbit orbit-one"></div><div class="home-progress-orbit orbit-two"></div>
-    </div>
-    <div class="home-hero-glow"></div>
-  </div>
-  <div class="home-shortcuts" aria-label="دسترسی سریع">
-    <button class="home-shortcut shortcut-violet" data-go="tasks" type="button"><span class="shortcut-icon">＋</span><span><b>ثبت تکلیف</b><small>کار جدید اضافه کن</small></span><i>↗</i></button>
-    <button class="home-shortcut shortcut-cyan" data-go="programs" type="button"><span class="shortcut-icon">▦</span><span><b>برنامه هفتگی</b><small>نقشه درس‌ها و روزها</small></span><i>↗</i></button>
-    <button class="home-shortcut shortcut-lime" data-go="smart" type="button"><span class="shortcut-icon">✳</span><span><b>برنامه‌ریز هوشمند</b><small>زمانت رو مرتب کن</small></span><i>↗</i></button>
-    <button class="home-shortcut shortcut-rose" data-go="chat" type="button"><span class="shortcut-icon">◌</span><span><b>پیام‌رسان</b><small>با بقیه در ارتباط باش</small></span><i>↗</i></button>
-  </div>
-  <div class="home-dashboard-grid">
-    <section class="home-focus-panel">
-      <div class="home-panel-heading"><div><span class="home-section-kicker">TODAY / FOCUS</span><h3>کارهای پیش روی تو</h3><p>از همین‌جا شروع کن؛ بقیه مسیر روشن می‌شه.</p></div><button class="home-see-all" data-go="today-work" type="button">نمایش همه <span>←</span></button></div>
-      <div id="today-tasks" class="task-list"></div>
-    </section>
-    <aside class="home-insights-column">
-      <section class="home-stats-panel"><div class="home-stats-heading"><span class="home-section-kicker">YOUR ACTIVITY</span><h3>آمار کلی کارها</h3></div><div class="home-stats-grid"><div><b id="stat-total">۰</b><small>کل کارها</small></div><div><b id="stat-done">۰</b><small>انجام‌شده</small></div><div><b id="stat-pending">۰</b><small>باقی‌مانده</small></div></div></section>
-      <button class="home-community-card" data-go="humor" type="button"><span class="community-orbit">✦</span><span><b>همتانه</b><small>ببین توی مدرسه چه خبره</small></span><i>↗</i></button>
-      <div class="home-note-card"><span class="home-note-icon">✧</span><div><b>یادآوری کوچیک</b><p>قرار نیست همه‌چیز رو یک‌روزه تموم کنی؛ فقط قدم بعدی رو بردار.</p></div></div>
-    </aside>
-  </div>
+      <header class="topbar reframe-topbar"><div class="reframe-title-block"><span class="reframe-title-mark">U</span><div><p class="eyebrow">UPLAND / LEARNING DESK</p><h1 id="page-title">امروز</h1></div></div><div class="topbar-actions"><div class="date-pill" id="today-date"></div><div class="notification-center"><button id="notification-toggle" class="notification-toggle" type="button" aria-label="باز کردن اعلان‌ها" aria-expanded="false"><svg class="notification-bell-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><span id="notification-count" class="notification-count hidden">۰</span></button><section id="notification-panel" class="notification-panel hidden" aria-label="فهرست اعلان‌ها"><div class="notification-panel-head"><b>اعلان‌ها</b><button id="notification-mark-read" type="button">خواندن همه</button></div><div id="notification-list" class="notification-list"><p class="notification-empty">هنوز اعلانی دریافت نکرده‌ای.</p></div></section></div></div></header>
+      <section id="page-today" class="page upland-home reframe-home">
+<div class="reframe-hero"><div class="reframe-hero-copy"><span class="reframe-kicker"><i></i> فضای شخصی یادگیری</span><p class="reframe-greeting">امروز، فرصت تازه‌ای برای پیشرفت است</p><h2 id="welcome-title">امروز رو بساز.</h2><p id="welcome-mood">قدم‌به‌قدم جلو برو؛ برنامه‌ات همین‌جاست.</p><div class="reframe-hero-actions"><button type="button" class="reframe-primary-action" data-go="tasks">＋ ثبت تکلیف جدید</button><button type="button" class="reframe-quiet-action" data-go="programs">دیدن برنامه‌ها <span>←</span></button></div><div class="reframe-hero-meta"><span>UPLAND STUDENT SPACE</span><span class="reframe-live-dot">محیط شخصی تو</span></div></div><div class="reframe-progress-wrap"><div class="reframe-progress-top"><span>گزارش امروز</span><span>DAILY PROGRESS</span></div><div class="reframe-progress-ring"><div id="today-ring" class="home-progress-track"><i></i></div><strong id="today-percent">۰٪</strong><small>پیشرفت امروز</small></div><div class="reframe-progress-foot"><span>هر قدم حساب می‌شود</span><b>✳</b></div></div><div class="reframe-hero-index">01 <span>/ 04</span></div></div>
+<div class="reframe-quick-row" aria-label="دسترسی سریع"><button class="reframe-quick" data-go="smart" type="button"><span class="reframe-quick-icon violet">✳</span><span><b>برنامه‌ریز هوشمند</b><small>چیدن زمان مطالعه</small></span><i>↗</i></button><button class="reframe-quick" data-go="chat" type="button"><span class="reframe-quick-icon blue">◌</span><span><b>پیام‌رسان MMD</b><small>گفت‌وگو با دوستان</small></span><i>↗</i></button><button class="reframe-quick" data-go="humor" type="button"><span class="reframe-quick-icon orange">✦</span><span><b>همتانه</b><small>اتفاقات مدرسه</small></span><i>↗</i></button><button class="reframe-quick" data-go="games" type="button"><span class="reframe-quick-icon green">⌁</span><span><b>بازی و رقابت</b><small>رکوردهای دوستان</small></span><i>↗</i></button></div>
+<div class="reframe-section-line"><div><span class="reframe-section-no">02</span><div><h3>میز کار امروز</h3><p>کارهای مهمت را همین‌جا مدیریت کن.</p></div></div><button type="button" data-go="today-work">همه کارهای امروز <span>←</span></button></div>
+<div class="reframe-dashboard-grid"><section class="reframe-task-board"><div class="reframe-board-head"><div><span class="reframe-mini-label">YOUR NEXT STEPS</span><h3>در صف انجام</h3></div><span class="reframe-board-mark">✳</span></div><div id="today-tasks" class="task-list"></div></section><aside class="reframe-side-stack"><section class="reframe-stats-board"><div class="reframe-board-head"><div><span class="reframe-mini-label">ACTIVITY OVERVIEW</span><h3>نمای کلی عملکرد</h3></div><span class="reframe-stat-symbol">↗</span></div><div class="reframe-stat-list"><div><small>کل کارها</small><b id="stat-total">۰</b></div><div><small>انجام‌شده</small><b id="stat-done">۰</b></div><div><small>باقی‌مانده</small><b id="stat-pending">۰</b></div></div></section><button class="reframe-community" data-go="humor" type="button"><span class="reframe-community-icon">↗</span><span><small>UPLAND COMMUNITY</small><b>همتانه؛ صدای مدرسه</b><em>دیدن نوشته‌ها و عکس‌های بچه‌ها</em></span><i>←</i></button><div class="reframe-note"><span>نکته امروز</span><p>لازم نیست همه‌چیز را یک‌باره انجام بدهی؛ فقط قدم بعدی را شروع کن.</p></div></aside></div>
 </section>
       <section id="page-today-work" class="page hidden">
         <div class="section-head"><div><p class="eyebrow">YOUR DAILY CHECKLIST</p><h2>کارهای امروز</h2><p class="muted">تکالیف و برنامه‌های ثابتی که برای امروز داری.</p></div><button class="primary" data-go="tasks">افزودن کار</button></div>
