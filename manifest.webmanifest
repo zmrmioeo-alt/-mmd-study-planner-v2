@@ -8,8 +8,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f3f7ff",
-  "theme_color": "#f3f7ff",
+  "background_color": "#080c18",
+  "theme_color": "#080c18",
   "icons": [
     {
       "src": "./assets/upland-install-icon.svg",
