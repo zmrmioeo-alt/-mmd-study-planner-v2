@@ -1,9 +1,10 @@
 {
-  "version": "2.5.62",
-  "updated_at": "2026-12-03T22:30:00+01:00",
-  "release_notes": "UPLAND 2.5.62: Complete responsive interface redesign with practical layout, clearer navigation, consistent cards, forms and messenger surfaces.",
+  "version": "2.5.63",
+  "updated_at": "2026-12-03T23:10:00+01:00",
+  "release_notes": "UPLAND 2.5.63: New visual identity across the entire app: deep ink and warm signal-orange palette, redesigned navigation, dashboard, cards, forms, account screens and mobile layout. Existing app features and data flows preserved.",
   "name": "UPLAND",
   "notes": [
+    "هویت بصری کاملاً تازه برای کل UPLAND: زمینه تیره عمیق، رنگ تأکیدی نارنجی، طراحی دوباره ورود، منو، داشبورد، کارت‌ها، فرم‌ها و چیدمان موبایل؛ بدون تغییر عمدی در منطق و داده‌های برنامه.",
     "بازطراحی کامل و کاربردی رابط UPLAND: یکپارچه‌سازی تم روشن و خوانا، حذف شلوغی و سایه‌های اضافی، نظم‌دهی کارت‌ها و فرم‌ها، چیدمان واکنش‌گرا برای دسکتاپ و موبایل، نوار پیمایش پایین موبایل و بهبود فضای پیام‌رسان، جلسات، هوش مصنوعی و همتانه.",
     "افزودن بخش جلسات آنلاین: نمایش جلسات آینده و برگزارشده، ساخت و انتشار جلسه توسط مدیران و معلمان، لینک ورود آنلاین، زمان‌بندی و مدت جلسه، و مدیریت حذف جلسه توسط برگزارکننده.",
     "بازطراحی اساسی تجربه بصری اپلند با الهام از پیام‌رسان‌ها؛ چیدمان تازه، نوار پیمایش پایین در موبایل، سایدبار جمع‌وجور در دسکتاپ و ظاهر یکپارچه‌تر صفحات. منطق برنامه و داده‌های کاربران حفظ شده‌اند.",
