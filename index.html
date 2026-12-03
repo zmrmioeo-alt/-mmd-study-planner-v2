@@ -12,12 +12,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/@majidh1/jalalidatepicker@1.0.0/dist/jalalidatepicker.min.css">
-  <link rel="stylesheet" href="style.css?v=2.5.59"><link rel="stylesheet" href="upland.css?v=2.5.20"><link rel="stylesheet" href="experience.css?v=2.5.31"><link rel="stylesheet" href="messenger.css?v=1.2.2"><link rel="stylesheet" href="upland-experience.css?v=3.1.1"><link rel="stylesheet" href="upland-redesign.css?v=6.0.1"><link rel="stylesheet" href="desktop-admin-fixes.css?v=1.0.1"><link rel="stylesheet" href="arcade.css?v=1.0.0"><link rel="stylesheet" href="messenger-first.css?v=1.0.0"><link rel="stylesheet" href="sessions.css?v=1.0.0">
+  <link rel="stylesheet" href="style.css?v=2.8.0"><link rel="stylesheet" href="upland.css?v=2.5.20"><link rel="stylesheet" href="experience.css?v=2.5.31"><link rel="stylesheet" href="messenger.css?v=1.2.2"><link rel="stylesheet" href="upland-experience.css?v=3.1.1"><link rel="stylesheet" href="arcade.css?v=1.0.0"><link rel="stylesheet" href="sessions.css?v=1.0.0"><link rel="stylesheet" href="ai.css?v=1.0.0"><link rel="stylesheet" href="upland-nebula.css?v=2.8.0">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2';this.onerror=function(){document.body.innerHTML='<main style=&quot;max-width:520px;margin:15vh auto;padding:24px;font:16px sans-serif;text-align:center;direction:rtl;color:#17243b&quot;><h2>اتصال به سرویس برنامه برقرار نشد</h2><p>اتصال اینترنت یا دسترسی به سرویس بارگذاری کتابخانه را بررسی کنید و صفحه را دوباره باز کنید.</p></main>'}"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script defer src="https://unpkg.com/@majidh1/jalalidatepicker@1.0.0/dist/jalalidatepicker.min.js"></script>
   <script>window.addEventListener("error",function(e){if(e.target&&e.target.src&&e.target.src.includes("xlsx.full.min.js")&&!window.XLSX){var s=document.createElement("script");s.src="https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js";document.head.appendChild(s)}},true);</script>
-  <script defer src="app.js?v=2.7.0"></script>
+  <script defer src="app.js?v=2.8.0"></script>
   <script defer src="planner-edit.js?v=1.3.3"></script>
   <script defer src="stickers.js?v=1.0.1"></script>
   <script defer src="experience.js?v=2.5.20"></script><script defer src="arcade.js?v=1.0.0"></script><script defer src="messenger.js?v=1.2.0"></script>
@@ -132,25 +132,39 @@
     <main class="main">
       <header class="topbar"><div class="topbar-title"><p class="eyebrow">UPLAND / PERSONAL WORKSPACE</p><div class="topbar-title-row"><h1 id="page-title">امروز</h1></div></div><div class="topbar-actions"><div class="notification-center"><button id="notification-toggle" class="notification-toggle" type="button" aria-label="باز کردن اعلان‌ها" aria-expanded="false"><svg class="notification-bell-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><span id="notification-count" class="notification-count hidden">۰</span></button><section id="notification-panel" class="notification-panel hidden" aria-label="فهرست اعلان‌ها"><div class="notification-panel-head"><b>اعلان‌ها</b><button id="notification-mark-read" type="button">خواندن همه</button></div><div id="notification-list" class="notification-list"><p class="notification-empty">هنوز اعلانی دریافت نکرده‌ای.</p></div></section></div><div class="date-pill" id="today-date"></div></div></header>
       <section id="page-today" class="page upland-home">
-        <div class="home-heading">
-          <div class="home-heading-copy">
-            <span class="home-kicker">UPLAND / YOUR SPACE</span>
-            <h2 id="welcome-title">امروز رو بساز.</h2>
-            <p id="welcome-mood">قدم‌به‌قدم جلو برو؛ برنامه‌ات همین‌جاست.</p>
-          </div>
-          <div class="home-date-mark"><span>روز تو</span><strong id="today-percent">۰٪</strong><small>پیشرفت امروز</small><div class="home-progress-track"><i id="today-ring"></i></div></div>
-        </div>
-        <div class="home-quick-grid" aria-label="دسترسی سریع">
-          <button class="home-quick home-quick-primary" data-go="tasks" type="button"><span class="quick-symbol">＋</span><span><b>ثبت تکلیف</b><small>کار تازه اضافه کن</small></span><i>↗</i></button>
-          <button class="home-quick" data-go="programs" type="button"><span class="quick-symbol">▦</span><span><b>برنامه هفتگی</b><small>نقشه درس‌ها و روزها</small></span><i>↗</i></button>
-          <button class="home-quick" data-go="smart" type="button"><span class="quick-symbol">✳</span><span><b>برنامه‌ریز هوشمند</b><small>زمانت رو مرتب کن</small></span><i>↗</i></button>
-          <button class="home-quick" data-go="chat" type="button"><span class="quick-symbol">◌</span><span><b>پیام‌رسان</b><small>در ارتباط بمون</small></span><i>↗</i></button>
-        </div>
-        <div class="home-lower-grid">
-          <section class="home-tasks-panel">
-            <div class="home-panel-heading"><div><span class="home-kicker">FOCUS LIST</span><h3>کارهایی که باید انجام بشن</h3></div><button class="home-text-link" data-go="today-work" type="button">همه کارها <span>←</span></button></div>
-            <div id="today-tasks" class="task-list"></div>
-          </section>
+  <div class="home-welcome">
+    <div class="home-welcome-copy">
+      <span class="home-overline"><i></i> UPLAND / YOUR STUDY SPACE</span>
+      <h2 id="welcome-title">امروز رو بساز.</h2>
+      <p id="welcome-mood">قدم‌به‌قدم جلو برو؛ برنامه‌ات همین‌جاست.</p>
+      <div class="home-welcome-tags"><span>فضای شخصی تو</span><span>برنامه‌ریزی هوشمند</span></div>
+    </div>
+    <div class="home-progress-card">
+      <div class="home-progress-head"><span>پیشرفت امروز</span><strong id="today-percent">۰٪</strong></div>
+      <div id="today-ring" class="home-progress-track"><i></i></div>
+      <small>هر کار کوچک، یک قدم جلوتر</small>
+      <div class="home-progress-orbit orbit-one"></div><div class="home-progress-orbit orbit-two"></div>
+    </div>
+    <div class="home-hero-glow"></div>
+  </div>
+  <div class="home-shortcuts" aria-label="دسترسی سریع">
+    <button class="home-shortcut shortcut-violet" data-go="tasks" type="button"><span class="shortcut-icon">＋</span><span><b>ثبت تکلیف</b><small>کار جدید اضافه کن</small></span><i>↗</i></button>
+    <button class="home-shortcut shortcut-cyan" data-go="programs" type="button"><span class="shortcut-icon">▦</span><span><b>برنامه هفتگی</b><small>نقشه درس‌ها و روزها</small></span><i>↗</i></button>
+    <button class="home-shortcut shortcut-lime" data-go="smart" type="button"><span class="shortcut-icon">✳</span><span><b>برنامه‌ریز هوشمند</b><small>زمانت رو مرتب کن</small></span><i>↗</i></button>
+    <button class="home-shortcut shortcut-rose" data-go="chat" type="button"><span class="shortcut-icon">◌</span><span><b>پیام‌رسان</b><small>با بقیه در ارتباط باش</small></span><i>↗</i></button>
+  </div>
+  <div class="home-dashboard-grid">
+    <section class="home-focus-panel">
+      <div class="home-panel-heading"><div><span class="home-section-kicker">TODAY / FOCUS</span><h3>کارهای پیش روی تو</h3><p>از همین‌جا شروع کن؛ بقیه مسیر روشن می‌شه.</p></div><button class="home-see-all" data-go="today-work" type="button">نمایش همه <span>←</span></button></div>
+      <div id="today-tasks" class="task-list"></div>
+    </section>
+    <aside class="home-insights-column">
+      <section class="home-stats-panel"><div class="home-stats-heading"><span class="home-section-kicker">YOUR ACTIVITY</span><h3>آمار کلی کارها</h3></div><div class="home-stats-grid"><div><b id="stat-total">۰</b><small>کل کارها</small></div><div><b id="stat-done">۰</b><small>انجام‌شده</small></div><div><b id="stat-pending">۰</b><small>باقی‌مانده</small></div></div></section>
+      <button class="home-community-card" data-go="humor" type="button"><span class="community-orbit">✦</span><span><b>همتانه</b><small>ببین توی مدرسه چه خبره</small></span><i>↗</i></button>
+      <div class="home-note-card"><span class="home-note-icon">✧</span><div><b>یادآوری کوچیک</b><p>قرار نیست همه‌چیز رو یک‌روزه تموم کنی؛ فقط قدم بعدی رو بردار.</p></div></div>
+    </aside>
+  </div>
+</section>
           <aside class="home-side-column">
             <section class="home-count-panel"><span class="home-kicker">YOUR PROGRESS</span><h3>وضعیت امروز</h3><div class="home-counts"><div><b id="stat-total">۰</b><small>کل کارها</small></div><div><b id="stat-done">۰</b><small>انجام‌شده</small></div><div><b id="stat-pending">۰</b><small>باقی‌مانده</small></div></div></section>
             <button class="home-discover-panel" data-go="humor" type="button"><span class="discover-mark">✦</span><span><b>همتانه</b><small>یه سر به جمع همکلاسی‌ها بزن</small></span><i>↗</i></button>
@@ -390,7 +404,7 @@
  <div id="sessions-list" class="sessions-list"><div class="sessions-empty">در حال دریافت جلسات...</div></div>
  <p class="sessions-footnote">جلسات در بستر سرویس ویدئوکنفرانسِ لینک‌شده برگزار می‌شوند؛ اپ‌لند زمان‌بندی و دسترسی را مدیریت می‌کند.</p>
 </section>
-      <footer> UPLAND <span>نسخه ۲.۷.۰</span> <a href="install.html" style="color:var(--accent)">نصب اپلیکیشن</a></footer>
+      <footer> UPLAND <span>نسخه ۲.۸.۰</span> <a href="install.html" style="color:var(--accent)">نصب اپلیکیشن</a></footer>
     </main>
     <nav id="mobile-dock" aria-label="میانبرهای اصلی">
       <button class="dock-link active" type="button" data-page="today"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>خانه</span></button>
