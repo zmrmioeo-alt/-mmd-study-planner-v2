@@ -1,9 +1,10 @@
 {
-  "version": "2.5.60",
-  "updated_at": "2026-12-03T20:31:00+03:30",
-  "release_notes": "UPLAND 2.5.60: Messenger-first visual redesign with a new compact navigation, cleaner mobile layout and refreshed application surfaces; existing features and data flows retained.",
+  "version": "2.5.61",
+  "updated_at": "2026-12-03T21:05:00+03:30",
+  "release_notes": "UPLAND 2.5.61: Added online sessions scheduling, published meeting cards, host controls and direct meeting links.",
   "name": "UPLAND",
   "notes": [
+    "افزودن بخش جلسات آنلاین: نمایش جلسات آینده و برگزارشده، ساخت و انتشار جلسه توسط مدیران و معلمان، لینک ورود آنلاین، زمان‌بندی و مدت جلسه، و مدیریت حذف جلسه توسط برگزارکننده.",
     "بازطراحی اساسی تجربه بصری اپلند با الهام از پیام‌رسان‌ها؛ چیدمان تازه، نوار پیمایش پایین در موبایل، سایدبار جمع‌وجور در دسکتاپ و ظاهر یکپارچه‌تر صفحات. منطق برنامه و داده‌های کاربران حفظ شده‌اند.",
     "افزودن سبک‌های ظاهری فوتبالی، ماینکرفت، کلش آف کلنز، کالاف دیوتی و مسابقه‌ای به تنظیمات؛ هر سبک ظاهر و جلوه حرکتی مخصوص خود را دارد.",
     "رفع نمایش اجباری صفحه انقلاب که دسترسی کاربران عادی به ورود، تنظیمات و پروفایل را مسدود می‌کرد؛ بازگرداندن ورود عادی پس از پذیرش قوانین و پس از خروج از حساب.",
