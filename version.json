@@ -1,9 +1,10 @@
 {
-  "version": "2.6.0",
-  "updated_at": "2026-12-03T20:55:00+03:30",
-  "release_notes": "UPLAND 2.6.0: rebuilt the home screen as a modular workspace with quick actions, task focus and progress panels; replaced the dark orange theme with a bright cobalt, ink and lime visual system across the app.",
+  "version": "2.7.0",
+  "updated_at": "2026-12-03T21:15:00+03:30",
+  "release_notes": "UPLAND 2.7.0: Studio layout with full-width horizontal desktop navigation, compact account header, editorial home dashboard and a distinct coral/ink/lime visual system. Existing page IDs and feature logic retained.",
   "name": "UPLAND",
   "notes": [
+    "تغییر ساختار کلی اپلند به چیدمان Studio: منوی افقی سراسری در دسکتاپ، سربرگ حساب جمع‌وجور، صفحهٔ خانهٔ تازه و هویت بصری مرجانی/ذغالی/لیمویی. شناسهٔ صفحات و منطق امکانات حفظ شده‌اند.",
     "بازسازی صفحهٔ اصلی با ساختار تازه: دسترسی‌های سریع، فهرست تمرکز و پنل پیشرفت؛ تغییر کامل هویت بصری به زمینه روشن، سرمه‌ای، آبی و سبز لیمویی.",
     "هویت بصری کاملاً تازه برای کل UPLAND: زمینه تیره عمیق، رنگ تأکیدی نارنجی، طراحی دوباره ورود، منو، داشبورد، کارت‌ها، فرم‌ها و چیدمان موبایل؛ بدون تغییر عمدی در منطق و داده‌های برنامه.",
     "بازطراحی کامل و کاربردی رابط UPLAND: یکپارچه‌سازی تم روشن و خوانا، حذف شلوغی و سایه‌های اضافی، نظم‌دهی کارت‌ها و فرم‌ها، چیدمان واکنش‌گرا برای دسکتاپ و موبایل، نوار پیمایش پایین موبایل و بهبود فضای پیام‌رسان، جلسات، هوش مصنوعی و همتانه.",
