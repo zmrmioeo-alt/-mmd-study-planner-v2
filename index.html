@@ -11,8 +11,17 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=2.8.0">
+  <link rel="stylesheet" href="upland.css?v=2.5.20">
+  <link rel="stylesheet" href="experience.css?v=2.5.31">
+  <link rel="stylesheet" href="messenger.css?v=1.2.2">
+  <link rel="stylesheet" href="upland-experience.css?v=3.1.1">
+  <link rel="stylesheet" href="arcade.css?v=1.0.0">
+  <link rel="stylesheet" href="sessions.css?v=1.0.0">
+  <link rel="stylesheet" href="ai.css?v=1.0.0">
+  <link rel="stylesheet" href="upland-nebula.css?v=2.8.0">
   <link rel="stylesheet" href="https://unpkg.com/@majidh1/jalalidatepicker@1.0.0/dist/jalalidatepicker.min.css">
-  <link rel="stylesheet" href="style.css?v=2.8.0"><link rel="stylesheet" href="upland.css?v=2.5.20"><link rel="stylesheet" href="experience.css?v=2.5.31"><link rel="stylesheet" href="messenger.css?v=1.2.2"><link rel="stylesheet" href="upland-experience.css?v=3.1.1"><link rel="stylesheet" href="arcade.css?v=1.0.0"><link rel="stylesheet" href="sessions.css?v=1.0.0"><link rel="stylesheet" href="ai.css?v=1.0.0"><link rel="stylesheet" href="upland-nebula.css?v=2.8.0">
+  
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2';this.onerror=function(){document.body.innerHTML='<main style=&quot;max-width:520px;margin:15vh auto;padding:24px;font:16px sans-serif;text-align:center;direction:rtl;color:#17243b&quot;><h2>اتصال به سرویس برنامه برقرار نشد</h2><p>اتصال اینترنت یا دسترسی به سرویس بارگذاری کتابخانه را بررسی کنید و صفحه را دوباره باز کنید.</p></main>'}"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script defer src="https://unpkg.com/@majidh1/jalalidatepicker@1.0.0/dist/jalalidatepicker.min.js"></script>
@@ -21,10 +30,10 @@
   <script defer src="planner-edit.js?v=1.3.3"></script>
   <script defer src="stickers.js?v=1.0.1"></script>
   <script defer src="experience.js?v=2.5.20"></script><script defer src="arcade.js?v=1.0.0"></script><script defer src="messenger.js?v=1.2.0"></script>
-  <link rel="stylesheet" href="ai.css?v=1.0.0">
+  
   <script defer src="ai.js?v=1.0.0"></script><script defer src="sessions.js?v=1.0.0"></script>
-  <link rel="stylesheet" href="upland-total-redesign.css?v=2.5.62">
-  <link rel="stylesheet" href="upland-studio.css?v=2.7.0">
+  
+  
 </head>
 <body><div id="startup-overlay" class="startup-overlay hidden" role="status" aria-live="polite" aria-label="در حال به‌روزرسانی برنامه">
     <div class="startup-card">
@@ -165,13 +174,6 @@
     </aside>
   </div>
 </section>
-          <aside class="home-side-column">
-            <section class="home-count-panel"><span class="home-kicker">YOUR PROGRESS</span><h3>وضعیت امروز</h3><div class="home-counts"><div><b id="stat-total">۰</b><small>کل کارها</small></div><div><b id="stat-done">۰</b><small>انجام‌شده</small></div><div><b id="stat-pending">۰</b><small>باقی‌مانده</small></div></div></section>
-            <button class="home-discover-panel" data-go="humor" type="button"><span class="discover-mark">✦</span><span><b>همتانه</b><small>یه سر به جمع همکلاسی‌ها بزن</small></span><i>↗</i></button>
-          </aside>
-        </div>
-      </section>
-
       <section id="page-today-work" class="page hidden">
         <div class="section-head"><div><p class="eyebrow">YOUR DAILY CHECKLIST</p><h2>کارهای امروز</h2><p class="muted">تکالیف و برنامه‌های ثابتی که برای امروز داری.</p></div><button class="primary" data-go="tasks">افزودن کار</button></div>
         <div class="stats-grid"><article class="stat-card"><span>کارهای ثبت‌شده</span><b id="daily-total">۰</b></article><article class="stat-card"><span>انجام‌شده</span><b id="daily-done">۰</b></article><article class="stat-card"><span>باقی‌مانده</span><b id="daily-pending">۰</b></article></div>
