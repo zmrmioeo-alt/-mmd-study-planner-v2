@@ -1,9 +1,10 @@
 {
-  "version": "2.7.0",
-  "updated_at": "2026-12-03T21:15:00+03:30",
-  "release_notes": "UPLAND 2.7.0: Studio layout with full-width horizontal desktop navigation, compact account header, editorial home dashboard and a distinct coral/ink/lime visual system. Existing page IDs and feature logic retained.",
+  "version": "2.8.0",
+  "updated_at": "2026-12-03T22:05:00+03:30",
+  "release_notes": "UPLAND 2.8.0 — Nebula redesign: a new midnight-indigo interface, violet/cyan/lime accents, redesigned navigation and dashboard, and a clean stylesheet stack. Existing feature IDs and workflows are retained.",
   "name": "UPLAND",
   "notes": [
+    "بازطراحی Nebula: هویت بصری سرمه‌ای فضایی با بنفش و فیروزه‌ای، داشبورد خانهٔ تازه، نوار کناری و پوستهٔ یکپارچه برای صفحات داخلی؛ امکانات و شناسه‌های اصلی حفظ شده‌اند.",
     "تغییر ساختار کلی اپلند به چیدمان Studio: منوی افقی سراسری در دسکتاپ، سربرگ حساب جمع‌وجور، صفحهٔ خانهٔ تازه و هویت بصری مرجانی/ذغالی/لیمویی. شناسهٔ صفحات و منطق امکانات حفظ شده‌اند.",
     "بازسازی صفحهٔ اصلی با ساختار تازه: دسترسی‌های سریع، فهرست تمرکز و پنل پیشرفت؛ تغییر کامل هویت بصری به زمینه روشن، سرمه‌ای، آبی و سبز لیمویی.",
     "هویت بصری کاملاً تازه برای کل UPLAND: زمینه تیره عمیق، رنگ تأکیدی نارنجی، طراحی دوباره ورود، منو، داشبورد، کارت‌ها، فرم‌ها و چیدمان موبایل؛ بدون تغییر عمدی در منطق و داده‌های برنامه.",
