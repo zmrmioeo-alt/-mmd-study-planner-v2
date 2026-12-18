@@ -53,7 +53,7 @@ function exportBackup(){
 async function importBackup(e){
  const file=e.target.files?.[0];if(!file)return;
  if(file.size>8*1024*1024){toast("حجم فایل پشتیبان بیش از حد مجاز است.");e.target.value="";return}
- const reader=new FileReader();reader.onload=()=>{try{
+ const reader=new FileReader();reader.onload=async()=>{try{
   const data=JSON.parse(reader.result);if(data.format!=="UPLAND-LOCAL-BACKUP"||data.schema!==1||!data.localStorage)throw new Error("ساختار فایل پشتیبان معتبر نیست.");
   const uid=user()?.id||"guest";if(data.accountId&&data.accountId!==uid&&!confirm("این فایل برای حساب دیگری تهیه شده است. فقط داده‌های محلی قابل بازیابی وارد این مرورگر می‌شوند؛ ادامه می‌دهی؟"))return;
   if(!confirm("بازیابی، داده‌های محلی را جایگزین و وظایف، برنامه‌های ثابت و تنظیمات پشتیبان را با داده‌های حساب فعلی ادغام/به‌روزرسانی می‌کند؛ رکوردهای فعلی حذف نمی‌شوند. ادامه می‌دهی؟"))return;
