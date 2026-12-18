@@ -1,10 +1,10 @@
 /* UPLAND 3.0.10 — consistent page structure across desktop and mobile */
 #app-view .page:not(.hidden):not(.reframe-home){
-  display:grid!important;
-  grid-template-columns:minmax(0,1fr)!important;
-  align-content:start!important;
-  gap:16px!important;
   min-width:0!important;
+  display:block!important;
+}
+#app-view .page:not(.hidden):not(.reframe-home)>*+*{
+  margin-top:16px!important;
 }
 #app-view .page:not(.hidden):not(.reframe-home)>.section-head{
   width:100%!important;
@@ -65,7 +65,7 @@
   #app-view .page:not(.hidden):not(.reframe-home)>.section-head{min-height:62px}
 }
 @media(max-width:850px){
-  #app-view .page:not(.hidden):not(.reframe-home){gap:13px!important}
+  #app-view .page:not(.hidden):not(.reframe-home)>*+*{margin-top:13px!important}
   #app-view .page:not(.hidden):not(.reframe-home)>.section-head{
     align-items:flex-start!important;
     padding-bottom:11px!important;
@@ -76,7 +76,7 @@
   }
 }
 @media(max-width:420px){
-  #app-view .page:not(.hidden):not(.reframe-home){gap:11px!important}
+  #app-view .page:not(.hidden):not(.reframe-home)>*+*{margin-top:11px!important}
   #app-view .page:not(.hidden):not(.reframe-home)>.stats-grid{gap:7px!important}
 }
 @media(prefers-reduced-motion:reduce){
