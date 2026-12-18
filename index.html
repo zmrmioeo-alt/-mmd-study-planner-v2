@@ -11,23 +11,23 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3.0.3">
-  <link rel="stylesheet" href="upland.css?v=3.0.3">
-  <link rel="stylesheet" href="experience.css?v=3.0.3">
-  <link rel="stylesheet" href="messenger.css?v=3.0.3">
-  <link rel="stylesheet" href="upland-experience.css?v=3.0.3">
+  <link rel="stylesheet" href="style.css?v=3.0.4">
+  <link rel="stylesheet" href="upland.css?v=3.0.4">
+  <link rel="stylesheet" href="experience.css?v=3.0.4">
+  <link rel="stylesheet" href="messenger.css?v=3.0.4">
+  <link rel="stylesheet" href="upland-experience.css?v=3.0.4">
   <link rel="stylesheet" href="arcade.css?v=1.0.0">
   <link rel="stylesheet" href="sessions.css?v=1.0.0">
-  <link rel="stylesheet" href="ai.css?v=1.0.0">
-  <link rel="stylesheet" href="upland-nebula.css?v=3.0.3">
-  <link rel="stylesheet" href="upland-reframe.css?v=3.0.3">
+  <link rel="stylesheet" href="ai.css?v=1.0.0"><link rel="stylesheet" href="app-tools.css?v=1.0.0">
+  <link rel="stylesheet" href="upland-nebula.css?v=3.0.4">
+  <link rel="stylesheet" href="upland-reframe.css?v=3.0.4">
   <link rel="stylesheet" href="https://unpkg.com/@majidh1/jalalidatepicker@1.0.0/dist/jalalidatepicker.min.css">
   
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2';this.onerror=function(){document.body.innerHTML='<main style=&quot;max-width:520px;margin:15vh auto;padding:24px;font:16px sans-serif;text-align:center;direction:rtl;color:#17243b&quot;><h2>اتصال به سرویس برنامه برقرار نشد</h2><p>اتصال اینترنت یا دسترسی به سرویس بارگذاری کتابخانه را بررسی کنید و صفحه را دوباره باز کنید.</p></main>'}"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script defer src="https://unpkg.com/@majidh1/jalalidatepicker@1.0.0/dist/jalalidatepicker.min.js"></script>
   <script>window.addEventListener("error",function(e){if(e.target&&e.target.src&&e.target.src.includes("xlsx.full.min.js")&&!window.XLSX){var s=document.createElement("script");s.src="https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js";document.head.appendChild(s)}},true);</script>
-  <script defer src="app.js?v=3.0.3"></script>
+  <script defer src="app.js?v=3.0.4"></script><script defer src="app-tools.js?v=1.0.0"></script>
   <script defer src="planner-edit.js?v=1.3.3"></script>
   <script defer src="stickers.js?v=1.0.1"></script>
   <script defer src="experience.js?v=2.5.20"></script><script defer src="arcade.js?v=1.0.0"></script><script defer src="messenger.js?v=1.2.0"></script>
@@ -127,6 +127,8 @@
       
       <nav id="main-nav">
         <button class="nav-link active" data-page="today"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg><span>امروز</span></button>
+        
+        <button class="nav-link" data-page="studio"><span class="nav-icon">✧</span><span>استودیو تمرکز</span></button>
         <button class="nav-link" data-page="today-work"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/><path d="M4 4h16v16H4z"/></svg><span>کارهای امروز</span></button>
         <button class="nav-link" data-page="announcements"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h6"/></svg><span>اعلان‌ها</span></button><button class="nav-link" data-page="humor"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg><span>همتانه</span></button>
         <button class="nav-link" data-page="contact"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-3 2a14 14 0 0 0 5 5l2-3 5 2v4c0 1-1 2-2 2C9 21 3 15 3 6c0-1 1-2 2-2z"/></svg><span>ارتباط با ادمین</span></button>
@@ -161,7 +163,17 @@
 <div class="reframe-section-line"><div><span class="reframe-section-no">02</span><div><h3>میز کار امروز</h3><p>کارهای مهمت را همین‌جا مدیریت کن.</p></div></div><button type="button" data-go="today-work">همه کارهای امروز <span>←</span></button></div>
 <div class="reframe-dashboard-grid"><section class="reframe-task-board"><div class="reframe-board-head"><div><span class="reframe-mini-label">YOUR NEXT STEPS</span><h3>در صف انجام</h3></div><span class="reframe-board-mark">✳</span></div><div id="today-tasks" class="task-list"></div></section><aside class="reframe-side-stack"><section class="reframe-stats-board"><div class="reframe-board-head"><div><span class="reframe-mini-label">ACTIVITY OVERVIEW</span><h3>نمای کلی عملکرد</h3></div><span class="reframe-stat-symbol">↗</span></div><div class="reframe-stat-list"><div><small>کل کارها</small><b id="stat-total">۰</b></div><div><small>انجام‌شده</small><b id="stat-done">۰</b></div><div><small>باقی‌مانده</small><b id="stat-pending">۰</b></div></div></section><button class="reframe-community" data-go="humor" type="button"><span class="reframe-community-icon">↗</span><span><small>UPLAND COMMUNITY</small><b>همتانه؛ صدای مدرسه</b><em>دیدن نوشته‌ها و عکس‌های بچه‌ها</em></span><i>←</i></button><div class="reframe-note"><span>نکته امروز</span><p>لازم نیست همه‌چیز را یک‌باره انجام بدهی؛ فقط قدم بعدی را شروع کن.</p></div></aside></div>
 </section>
-      <section id="page-today-work" class="page hidden">
+      <section id="page-studio" class="page hidden upland-studio-tools">
+<div class="section-head"><div><p class="eyebrow">UPLAND FOCUS STUDIO</p><h2>استودیو تمرکز</h2><p class="muted">ابزارهای سبک و سریع برای درس‌خواندن، برنامه‌ریزی و استراحت؛ اطلاعات این بخش روی همین دستگاه ذخیره می‌شود.</p></div><span class="studio-live-pill">✦ فضای شخصی تو</span></div>
+<div class="studio-welcome"><div><span class="studio-kicker">MAKE IT COUNT</span><h3>یک قدم کوچک، یک پیشرفت واقعی.</h3><p>یک کار انتخاب کن، زمان بگیر و با تمرکز جلو برو.</p></div><div class="studio-orbit" aria-hidden="true"><i></i><i></i><i></i></div></div>
+<div class="studio-grid">
+<article class="studio-card"><div class="studio-card-head"><div><span class="studio-icon">◷</span><h3>تایمر تمرکز</h3><p>چرخهٔ مطالعه و استراحت</p></div><span id="studio-timer-mode" class="studio-tag">زمان مطالعه</span></div><div class="studio-clock" id="studio-clock">۲۵:۰۰</div><div class="studio-progress"><i id="studio-progress-bar"></i></div><div class="studio-timer-actions"><button class="primary" id="studio-timer-toggle">شروع</button><button class="secondary" id="studio-timer-reset">از نو</button><button class="secondary" id="studio-timer-mode-toggle">استراحت ۵ دقیقه</button></div><p class="studio-hint" id="studio-timer-status">۲۵ دقیقه تمرکز؛ بعدش ۵ دقیقه استراحت.</p></article>
+<article class="studio-card"><div class="studio-card-head"><div><span class="studio-icon">✎</span><h3>یادداشت سریع</h3><p>یادداشت‌ها فقط روی این دستگاه می‌مانند.</p></div><span class="studio-tag">خودکار</span></div><textarea id="studio-notes" rows="7" maxlength="5000" placeholder="ایده، نکته یا کاری که نباید یادت برود..."></textarea><div class="studio-note-foot"><span id="studio-notes-count">۰ نویسه</span><span id="studio-notes-status">ذخیره‌نشده</span></div></article>
+<article class="studio-card"><div class="studio-card-head"><div><span class="studio-icon">☑</span><h3>چک‌لیست شخصی</h3><p>کارهای کوچک همین الان</p></div><span class="studio-tag" id="studio-check-count">۰ کار</span></div><form id="studio-check-form" class="studio-add-row"><input id="studio-check-input" maxlength="100" placeholder="مثلاً مرور علوم..." required><button class="primary" type="submit">افزودن</button></form><ul id="studio-check-list" class="studio-check-list"></ul></article>
+<article class="studio-card"><div class="studio-card-head"><div><span class="studio-icon">✧</span><h3>پیشنهاد بعدی</h3><p>وقتی نمی‌دانی از کجا شروع کنی</p></div><span class="studio-tag">تصادفی</span></div><div class="studio-pick-result" id="studio-pick-result">یک درس یا کار را وارد کن تا یکی را برایت انتخاب کنم.</div><div class="studio-add-row"><input id="studio-pick-input" maxlength="300" placeholder="درس‌ها یا کارها را با ویرگول جدا کن"><button class="primary" id="studio-pick-button" type="button">انتخاب کن</button></div></article>
+<article class="studio-card studio-wide"><div class="studio-card-head"><div><span class="studio-icon">☼</span><h3>مکث کوتاه</h3><p>چند پیشنهاد ساده برای فاصله گرفتن از صفحه</p></div><span class="studio-tag">استراحت</span></div><div class="studio-break-grid"><button type="button" data-break="کمی آب بنوش و چند دقیقه از صفحه فاصله بگیر.">💧<b>آب خوردن</b><small>یک لیوان آب</small></button><button type="button" data-break="چند حرکت کششی آرام و بدون فشار انجام بده.">🌿<b>کشش آرام</b><small>بدون عجله</small></button><button type="button" data-break="چند دقیقه به فضای باز یا منظره دور نگاه کن.">🌤️<b>نگاه به دوردست</b><small>استراحت چشم</small></button><button type="button" data-break="میزت را مرتب کن تا شروع بعدی راحت‌تر شود.">🧹<b>مرتب‌سازی</b><small>فقط دو دقیقه</small></button></div><p id="studio-break-message" class="studio-break-message">یکی از پیشنهادها را انتخاب کن.</p></article>
+</div><p class="studio-footnote">یادداشت‌ها و چک‌لیست این صفحه با حساب کاربری همگام‌سازی نمی‌شوند و با پاک‌کردن داده‌های مرورگر ممکن است از بین بروند.</p></section>
+<section id="page-today-work" class="page hidden">
         <div class="section-head"><div><p class="eyebrow">YOUR DAILY CHECKLIST</p><h2>کارهای امروز</h2><p class="muted">تکالیف و برنامه‌های ثابتی که برای امروز داری.</p></div><button class="primary" data-go="tasks">افزودن کار</button></div>
         <div class="stats-grid"><article class="stat-card"><span>کارهای ثبت‌شده</span><b id="daily-total">۰</b></article><article class="stat-card"><span>انجام‌شده</span><b id="daily-done">۰</b></article><article class="stat-card"><span>باقی‌مانده</span><b id="daily-pending">۰</b></article></div>
         <div class="section-head"><div><p class="eyebrow">TASKS</p><h3>وظایف و تکالیف امروز</h3></div></div>
