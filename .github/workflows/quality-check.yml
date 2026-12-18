@@ -25,6 +25,7 @@ jobs:
         run: |
           node --check app.js
           node --check app-tools.js
+          node --check app-growth.js
           node --check experience.js
           node --check service-worker.js
           node --check planner-edit.js
