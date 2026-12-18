@@ -1,0 +1,84 @@
+/* UPLAND 3.0.10 — consistent page structure across desktop and mobile */
+#app-view .page:not(.hidden):not(.reframe-home){
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  align-content:start!important;
+  gap:16px!important;
+  min-width:0!important;
+}
+#app-view .page:not(.hidden):not(.reframe-home)>.section-head{
+  width:100%!important;
+  min-width:0!important;
+  margin:0 0 2px!important;
+  padding:0 0 14px!important;
+  align-items:center!important;
+  border-bottom:1px solid #e5e8ef!important;
+}
+#app-view .page:not(.hidden):not(.reframe-home)>.section-head>div{
+  min-width:0!important;
+}
+#app-view .page:not(.hidden):not(.reframe-home)>.section-head h2{
+  line-height:1.55!important;
+}
+#app-view .page:not(.hidden):not(.reframe-home)>.section-head .muted{
+  max-width:760px!important;
+  line-height:1.9!important;
+}
+#app-view .page:not(.hidden):not(.reframe-home)>.stats-grid{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:12px!important;
+  width:100%!important;
+  margin:0!important;
+}
+#app-view .page:not(.hidden):not(.reframe-home)>.stats-grid>*{
+  min-width:0!important;
+}
+#app-view .page:not(.hidden):not(.reframe-home)>.form-panel,
+#app-view .page:not(.hidden):not(.reframe-home)>.report-panel,
+#app-view .page:not(.hidden):not(.reframe-home)>.settings-block,
+#app-view .page:not(.hidden):not(.reframe-home)>.contact-panel{
+  width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+#app-view .page:not(.hidden):not(.reframe-home) :is(.form-panel,.report-panel,.settings-block,.contact-panel,.task-item,.routine-card,.announcement-card,.post-card,.session-card,.game-card,.game-leaderboard,.arcade-extra-card){
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+#app-view .page:not(.hidden):not(.reframe-home) :is(input,select,textarea,button){
+  max-width:100%;
+}
+#app-view .page:not(.hidden):not(.reframe-home) :is(.form-row,.filter-row,.toolbar,.actions-row){
+  min-width:0!important;
+}
+#app-view .page:not(.hidden):not(.reframe-home) :is(table,.table-wrap,.overflow-x){
+  max-width:100%!important;
+}
+#app-view .page:not(.hidden):not(.reframe-home) :is(.table-wrap,.overflow-x){
+  overflow-x:auto!important;
+  -webkit-overflow-scrolling:touch;
+}
+@media(min-width:851px){
+  #app-view>.main{padding-top:30px!important}
+  #app-view .page:not(#page-today){max-width:1320px!important}
+  #app-view .page:not(.hidden):not(.reframe-home)>.section-head{min-height:62px}
+}
+@media(max-width:850px){
+  #app-view .page:not(.hidden):not(.reframe-home){gap:13px!important}
+  #app-view .page:not(.hidden):not(.reframe-home)>.section-head{
+    align-items:flex-start!important;
+    padding-bottom:11px!important;
+  }
+  #app-view .page:not(.hidden):not(.reframe-home)>.stats-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:9px!important;
+  }
+}
+@media(max-width:420px){
+  #app-view .page:not(.hidden):not(.reframe-home){gap:11px!important}
+  #app-view .page:not(.hidden):not(.reframe-home)>.stats-grid{gap:7px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #app-view .page:not(.hidden):not(.reframe-home){animation:none!important}
+}
