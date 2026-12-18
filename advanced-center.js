@@ -9,12 +9,10 @@ function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&l
 function inject(){
  const shell=$("app-view");if(!shell||$("upland-command-bar"))return;
  const bar=document.createElement("div");bar.id="upland-command-bar";bar.className="upland-command-bar";
- bar.innerHTML='<button type="button" id="upland-search-open" class="uac-search" aria-label="جست‌وجوی سراسری"><span>⌕</span><span>جست‌وجو در UPLAND…</span><kbd>Ctrl K</kbd></button><button type="button" id="upland-notice-open" class="uac-bell" aria-label="مرکز اعلان‌ها">♧<i id="uac-unread-dot"></i></button>';
- shell.prepend(bar);
+ bar.innerHTML='<button type="button" id="upland-search-open" class="uac-search" aria-label="جست‌وجوی سراسری"><span>⌕</span><span>جست‌وجو در UPLAND…</span><kbd>Ctrl K</kbd></button><button type="button" id="upland-notice-open" class="uac-bell" aria-label="باز کردن اعلان‌های برنامه">♧ <small>اعلان‌ها</small></button>';
+ const main=shell.querySelector("main.main")||shell;main.prepend(bar);
  const modal=document.createElement("section");modal.id="upland-search-modal";modal.className="uac-modal hidden";modal.innerHTML='<div class="uac-backdrop" data-uac-close></div><div class="uac-dialog" role="dialog" aria-modal="true" aria-label="جست‌وجوی سراسری"><div class="uac-dialog-head"><b>جست‌وجوی سراسری</b><button type="button" data-uac-close aria-label="بستن">×</button></div><input id="uac-search-input" type="search" placeholder="نام بخش، ابزار یا موضوع را بنویس…" autocomplete="off"><div id="uac-search-results" class="uac-results"><p>برای شروع، نام چیزی را بنویس.</p></div><small>برای بازکردن نتیجه، روی آن کلیک کن · Esc برای بستن</small></div>';
  shell.append(modal);
- const notice=document.createElement("section");notice.id="upland-notice-modal";notice.className="uac-modal hidden";notice.innerHTML='<div class="uac-backdrop" data-uac-close></div><div class="uac-dialog uac-notice-dialog" role="dialog" aria-modal="true" aria-label="مرکز اعلان‌ها"><div class="uac-dialog-head"><div><b>مرکز اعلان‌ها</b><small>اطلاعیه‌ها و رویدادهای مهم حساب</small></div><button type="button" data-uac-close aria-label="بستن">×</button></div><div id="uac-notice-list" class="uac-results"></div><button id="uac-mark-read" class="secondary" type="button">علامت‌گذاری همه به‌عنوان خوانده‌شده</button></div>';
- shell.append(notice);
  buildAdminDashboard();buildPersonalSettings();wireSearch();wireNotices();applyPrefs(); 
 }
 function buildAdminDashboard(){
@@ -81,17 +79,8 @@ function renderSearch(q){
 function noticeKey(){return "upland_notice_read_"+(user()?.id||"guest")}
 function getNotices(){return (window.__announcements||[]).map(x=>({id:String(x.id),title:x.title||"اطلاعیه",body:x.body||"",date:x.created_at||"",kind:"announcement"}))}
 function wireNotices(){
- $("upland-notice-open").addEventListener("click",()=>{renderNotices();$("upland-notice-modal").classList.remove("hidden")});
- $("upland-notice-modal").addEventListener("click",e=>{if(e.target.closest("[data-uac-close]"))$("upland-notice-modal").classList.add("hidden")});
- $("uac-mark-read").addEventListener("click",()=>{localStorage.setItem(noticeKey(),JSON.stringify(getNotices().map(x=>x.id)));renderNotices();toast("همه اطلاعیه‌ها خوانده‌شده علامت خوردند.")});
- renderNotices();
-}
-function renderNotices(){
- const rows=getNotices();let read=[];try{read=JSON.parse(localStorage.getItem(noticeKey())||"[]")}catch(_){}
- const unread=rows.filter(x=>!read.includes(x.id)).length,dot=$("uac-unread-dot");if(dot)dot.classList.toggle("is-visible",unread>0);
- const el=$("uac-notice-list");if(!el)return;
- el.innerHTML=rows.length?rows.map(x=>'<article class="uac-notice '+(read.includes(x.id)?"is-read":"")+'"><span></span><div><b>'+esc(x.title)+'</b><p>'+esc(x.body)+'</p><small>'+esc(x.date?new Date(x.date).toLocaleString("fa-IR"):"")+'</small></div></article>').join(""):'<p class="uac-empty">فعلاً اطلاعیه‌ای برای نمایش وجود ندارد.</p>';
+ $("upland-notice-open").addEventListener("click",()=>{$("notification-toggle")?.click()});
 }
 document.addEventListener("DOMContentLoaded",()=>{inject();const obs=new MutationObserver(()=>{if($("page-admin")&&!$("upland-admin-dashboard"))buildAdminDashboard();if($("page-settings")&&!$("uac-personal-settings"))buildPersonalSettings()});if($("app-view"))obs.observe($("app-view"),{childList:true,subtree:true});});
-window.addEventListener("load",()=>{setTimeout(()=>{if($("upland-command-bar")){renderAdminStats();renderNotices()}},800)});
+window.addEventListener("load",()=>{setTimeout(()=>{if($("upland-command-bar"))renderAdminStats()},800)});
 })();
