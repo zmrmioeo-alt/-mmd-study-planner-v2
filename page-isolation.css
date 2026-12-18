@@ -1,0 +1,15 @@
+/* UPLAND 3.0.14 — strict single-page visibility for all navigation destinations. */
+#app-view .page.hidden{
+ display:none!important;
+ visibility:hidden!important;
+ pointer-events:none!important;
+}
+#app-view .page:not(.hidden){
+ visibility:visible!important;
+ pointer-events:auto!important;
+ min-width:0!important;
+}
+#app-view .main{min-width:0!important;overflow-x:hidden;}
+#app-view .page:not(.hidden){animation:upland-page-switch .2s ease both;}
+@keyframes upland-page-switch{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#app-view .page:not(.hidden){animation:none!important;}}

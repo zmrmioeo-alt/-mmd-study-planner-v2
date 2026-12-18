@@ -1,5 +1,5 @@
-const CACHE_NAME = "upland-shell-v159";
-const CORE=["./","./index.html","./install.html","./app.js","./app-tools.js","./app-tools.css","./app-growth.js","./app-growth.css","./ai.js","./ai.css","./planner-edit.js","./stickers.js","./style.css","./upland.css","./experience.css","./experience.js","./arcade.js","./arcade.css","./messenger.js","./messenger.css","./upland-experience.css","./sessions.css","./sessions.js","./upland-nebula.css","./upland-reframe.css","./desktop-stability.css","./page-layout.css","./quality-polish.css","./desktop-menu-fix.css","./assets/upland-logo-original.svg","./assets/upland-install-icon.svg","./manifest.webmanifest","./version.json"];
+const CACHE_NAME = "upland-shell-v160";
+const CORE=["./","./index.html","./install.html","./app.js","./app-tools.js","./app-tools.css","./app-growth.js","./app-growth.css","./ai.js","./ai.css","./planner-edit.js","./stickers.js","./style.css","./upland.css","./experience.css","./experience.js","./arcade.js","./arcade.css","./messenger.js","./messenger.css","./upland-experience.css","./sessions.css","./sessions.js","./upland-nebula.css","./upland-reframe.css","./desktop-stability.css","./page-layout.css","./quality-polish.css","./desktop-menu-fix.css","./page-isolation.css","./assets/upland-logo-original.svg","./assets/upland-install-icon.svg","./manifest.webmanifest","./version.json"];
 self.addEventListener("message",event=>{if(event.data?.type==="SKIP_WAITING")self.skipWaiting()});
 self.addEventListener("install",event=>{
  event.waitUntil((async()=>{
