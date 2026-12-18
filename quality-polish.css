@@ -1,0 +1,51 @@
+/* UPLAND 3.0.12 — accessibility, responsive resilience and finishing */
+#app-view, #app-view * { box-sizing: border-box; }
+#app-view { min-width: 0; }
+#app-view :is(.page, .card, .panel, .form-panel, .settings-block, .report-panel) { min-width: 0; }
+#app-view :is(h1,h2,h3,h4,p,small,label,td,th,.muted,.hint) { overflow-wrap: anywhere; }
+#app-view :is(input,select,textarea,button) { max-width: 100%; }
+#app-view :is(input,select,textarea) { min-width: 0; }
+#app-view :is(button,a,[role="button"],input,select,textarea,[tabindex]):focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent, #3157d5) 72%, white);
+  outline-offset: 3px;
+}
+#app-view :is(button,a,[role="button"]) { -webkit-tap-highlight-color: transparent; }
+#app-view :is(table,.table-wrap,.overflow-x) { max-width: 100%; }
+#app-view :is(.table-wrap,.overflow-x) { overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-gutter: stable; }
+#app-view img, #app-view video, #app-view iframe { max-width: 100%; }
+#app-view .form-row, #app-view .filter-row, #app-view .toolbar, #app-view .actions-row { min-width: 0; }
+#app-view :is(.form-row,.filter-row,.toolbar,.actions-row) > * { min-width: 0; }
+#app-view :is(.task-item,.routine-card,.session-card,.post-card,.announcement-card,.growth-card,.studio-card) { overflow-wrap: anywhere; }
+#app-view :is(.nav-group-items,.notification-panel,.dropdown-menu) { overscroll-behavior: contain; }
+@media (max-width: 850px) {
+  #app-view>.main { padding-inline: max(14px, env(safe-area-inset-left)) max(14px, env(safe-area-inset-right)); }
+  #app-view .topbar, #app-view .section-head { align-items: flex-start; }
+  #app-view :is(.form-row,.routine-grid,.growth-grid,.studio-grid) { grid-template-columns: minmax(0,1fr); }
+  #app-view :is(.form-row,.routine-grid,.growth-grid,.studio-grid) > * { min-width: 0; }
+  #app-view :is(.task-actions,.topbar-actions,.actions-row) { flex-wrap: wrap; }
+  #app-view #mobile-dock { padding-bottom: env(safe-area-inset-bottom); }
+}
+@media (max-width: 420px) {
+  #app-view>.main { padding-inline: 12px; }
+  #app-view :is(.stat-card,.growth-card,.studio-card) { padding: 13px; }
+  #app-view :is(.topbar h1,.section-head h2) { overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #app-view *, #app-view *::before, #app-view *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+@media print {
+  html, body { background: #fff !important; color: #111 !important; }
+  #app-view>.sidebar, #app-view .topbar-actions, #app-view #mobile-dock,
+  #app-view button, #app-view .toast, #app-view .notification-panel { display: none !important; }
+  #app-view>.main { width: 100% !important; max-width: none !important; padding: 0 !important; }
+  #app-view .page { display: block !important; max-width: none !important; }
+  #app-view :is(.card,.panel,.form-panel,.report-panel,.task-item,.stat-card) {
+    break-inside: avoid; box-shadow: none !important; border-color: #bbb !important;
+  }
+  #app-view a { color: #111 !important; text-decoration: none !important; }
+}
