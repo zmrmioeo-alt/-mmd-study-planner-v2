@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="upland-experience.css?v=3.0.4">
   <link rel="stylesheet" href="arcade.css?v=1.0.0">
   <link rel="stylesheet" href="sessions.css?v=1.0.0">
-  <link rel="stylesheet" href="ai.css?v=1.0.0"><link rel="stylesheet" href="app-tools.css?v=1.0.0">
+  <link rel="stylesheet" href="ai.css?v=1.0.0"><link rel="stylesheet" href="app-tools.css?v=1.0.0"><link rel="stylesheet" href="app-growth.css?v=1.0.0">
   <link rel="stylesheet" href="upland-nebula.css?v=3.0.4">
   <link rel="stylesheet" href="upland-reframe.css?v=3.0.4">
   <link rel="stylesheet" href="https://unpkg.com/@majidh1/jalalidatepicker@1.0.0/dist/jalalidatepicker.min.css">
@@ -27,7 +27,7 @@
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script defer src="https://unpkg.com/@majidh1/jalalidatepicker@1.0.0/dist/jalalidatepicker.min.js"></script>
   <script>window.addEventListener("error",function(e){if(e.target&&e.target.src&&e.target.src.includes("xlsx.full.min.js")&&!window.XLSX){var s=document.createElement("script");s.src="https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js";document.head.appendChild(s)}},true);</script>
-  <script defer src="app.js?v=3.0.4"></script><script defer src="app-tools.js?v=1.0.0"></script>
+  <script defer src="app.js?v=3.0.5"></script><script defer src="app-tools.js?v=1.0.0"></script><script defer src="app-growth.js?v=1.0.0"></script>
   <script defer src="planner-edit.js?v=1.3.3"></script>
   <script defer src="stickers.js?v=1.0.1"></script>
   <script defer src="experience.js?v=2.5.20"></script><script defer src="arcade.js?v=1.0.0"></script><script defer src="messenger.js?v=1.2.0"></script>
@@ -128,7 +128,7 @@
       <nav id="main-nav">
         <button class="nav-link active" data-page="today"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg><span>امروز</span></button>
         
-        <button class="nav-link" data-page="studio"><span class="nav-icon">✧</span><span>استودیو تمرکز</span></button>
+        <button class="nav-link" data-page="studio"><span class="nav-icon">✧</span><span>استودیو تمرکز</span></button><button class="nav-link" data-page="growth"><span class="nav-icon">✦</span><span>رشد و مرور</span></button>
         <button class="nav-link" data-page="today-work"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/><path d="M4 4h16v16H4z"/></svg><span>کارهای امروز</span></button>
         <button class="nav-link" data-page="announcements"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h6"/></svg><span>اعلان‌ها</span></button><button class="nav-link" data-page="humor"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg><span>همتانه</span></button>
         <button class="nav-link" data-page="contact"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-3 2a14 14 0 0 0 5 5l2-3 5 2v4c0 1-1 2-2 2C9 21 3 15 3 6c0-1 1-2 2-2z"/></svg><span>ارتباط با ادمین</span></button>
@@ -173,6 +173,16 @@
 <article class="studio-card"><div class="studio-card-head"><div><span class="studio-icon">✧</span><h3>پیشنهاد بعدی</h3><p>وقتی نمی‌دانی از کجا شروع کنی</p></div><span class="studio-tag">تصادفی</span></div><div class="studio-pick-result" id="studio-pick-result">یک درس یا کار را وارد کن تا یکی را برایت انتخاب کنم.</div><div class="studio-add-row"><input id="studio-pick-input" maxlength="300" placeholder="درس‌ها یا کارها را با ویرگول جدا کن"><button class="primary" id="studio-pick-button" type="button">انتخاب کن</button></div></article>
 <article class="studio-card studio-wide"><div class="studio-card-head"><div><span class="studio-icon">☼</span><h3>مکث کوتاه</h3><p>چند پیشنهاد ساده برای فاصله گرفتن از صفحه</p></div><span class="studio-tag">استراحت</span></div><div class="studio-break-grid"><button type="button" data-break="کمی آب بنوش و چند دقیقه از صفحه فاصله بگیر.">💧<b>آب خوردن</b><small>یک لیوان آب</small></button><button type="button" data-break="چند حرکت کششی آرام و بدون فشار انجام بده.">🌿<b>کشش آرام</b><small>بدون عجله</small></button><button type="button" data-break="چند دقیقه به فضای باز یا منظره دور نگاه کن.">🌤️<b>نگاه به دوردست</b><small>استراحت چشم</small></button><button type="button" data-break="میزت را مرتب کن تا شروع بعدی راحت‌تر شود.">🧹<b>مرتب‌سازی</b><small>فقط دو دقیقه</small></button></div><p id="studio-break-message" class="studio-break-message">یکی از پیشنهادها را انتخاب کن.</p></article>
 </div><p class="studio-footnote">یادداشت‌ها و چک‌لیست این صفحه با حساب کاربری همگام‌سازی نمی‌شوند و با پاک‌کردن داده‌های مرورگر ممکن است از بین بروند.</p></section>
+<section id="page-growth" class="page hidden">
+<div class="section-head"><div><p class="eyebrow">UPLAND / PERSONAL GROWTH</p><h2>رشد و مرور</h2><p class="muted">ابزارهای شخصی برای تثبیت آموخته‌ها، ساخت عادت و آمادگی امتحان.</p></div><span class="studio-live-pill">✦ فضای پیشرفت</span></div>
+<div class="growth-intro"><h3>یادگیری فقط خواندن نیست؛ مرور و تداوم هم مهم‌اند.</h3><p>فلش‌کارت بساز، عادت‌های کوچک را پیگیری کن و تاریخ امتحان‌ها را از دست نده.</p></div>
+<div class="growth-grid">
+<article class="growth-card"><h3>🗂 فلش‌کارت‌های من</h3><p class="sub">پرسش و پاسخ کوتاه بساز و بعداً مرور کن.</p><form id="growth-card-form" class="growth-form"><input id="growth-card-front" maxlength="240" placeholder="روی کارت؛ مثلاً فتوسنتز چیست؟" required><input id="growth-card-back" maxlength="500" placeholder="پشت کارت؛ پاسخ را بنویس..." required><button class="primary" type="submit">＋ ساخت فلش‌کارت</button></form><div id="growth-card-list"></div><span class="studio-tag" id="growth-card-count">۰ کارت</span></article>
+<article class="growth-card"><h3>🧠 مرور سریع</h3><p class="sub">روی کارت بزن تا پاسخ را ببینی.</p><div class="growth-review"><button id="growth-review-card" class="growth-review-card" type="button">کارت برای مرور وجود ندارد</button><div class="growth-review-actions"><button id="growth-review-prev" class="secondary" type="button">قبلی</button><span id="growth-review-count">۰ کارت</span><button id="growth-review-next" class="primary" type="button">بعدی</button></div><small id="growth-review-side" class="studio-hint"> </small></div></article>
+<article class="growth-card"><h3>🌱 عادت‌های روزانه</h3><p class="sub">هر روز انجام عادت‌های خودت را علامت بزن.</p><form id="growth-habit-form" class="growth-form"><input id="growth-habit-name" maxlength="70" placeholder="مثلاً ۱۵ دقیقه مطالعه" required><button class="primary" type="submit">افزودن عادت</button></form><div class="growth-progress"><i id="growth-habit-bar"></i></div><p id="growth-habit-progress" class="studio-hint">۰ از ۰ عادت امروز</p><div id="growth-habit-list" class="growth-habit-list"></div></article>
+<article class="growth-card"><h3>📅 شمارش معکوس امتحان</h3><p class="sub">امتحان‌ها و تاریخشان را ثبت کن تا روزهای باقی‌مانده را ببینی.</p><form id="growth-exam-form" class="growth-form"><input id="growth-exam-name" maxlength="80" placeholder="نام درس یا امتحان" required><div class="pair"><input id="growth-exam-date" type="date" required><button class="primary" type="submit">ثبت امتحان</button></div></form><div id="growth-exam-list"></div></article>
+</div><p class="studio-footnote">اطلاعات رشد و مرور فقط در حافظهٔ همین مرورگر و به تفکیک حساب ذخیره می‌شود؛ با پاک‌کردن داده‌های مرورگر ممکن است از بین برود.</p>
+</section>
 <section id="page-today-work" class="page hidden">
         <div class="section-head"><div><p class="eyebrow">YOUR DAILY CHECKLIST</p><h2>کارهای امروز</h2><p class="muted">تکالیف و برنامه‌های ثابتی که برای امروز داری.</p></div><button class="primary" data-go="tasks">افزودن کار</button></div>
         <div class="stats-grid"><article class="stat-card"><span>کارهای ثبت‌شده</span><b id="daily-total">۰</b></article><article class="stat-card"><span>انجام‌شده</span><b id="daily-done">۰</b></article><article class="stat-card"><span>باقی‌مانده</span><b id="daily-pending">۰</b></article></div>
