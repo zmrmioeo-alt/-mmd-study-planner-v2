@@ -11,6 +11,7 @@ on:
       - 'index.html'
       - 'style.css'
       - 'quality-polish.css'
+      - 'desktop-menu-fix.css'
       - 'upland.css'
       - 'upland-experience.css'
       - 'upland-redesign.css'
@@ -103,7 +104,7 @@ jobs:
       - name: Prepare bundled web assets
         run: |
           mkdir -p www/assets
-          cp index.html app.js style.css quality-polish.css upland.css experience.css messenger.css upland-experience.css upland-redesign.css desktop-admin-fixes.css arcade.css ai.css experience.js messenger.js arcade.js ai.js planner-edit.js stickers.js version.json manifest.webmanifest service-worker.js install.html privacy.html www/
+          cp index.html app.js style.css quality-polish.css desktop-menu-fix.css upland.css experience.css messenger.css upland-experience.css upland-redesign.css desktop-admin-fixes.css arcade.css ai.css experience.js messenger.js arcade.js ai.js planner-edit.js stickers.js version.json manifest.webmanifest service-worker.js install.html privacy.html www/
           cp -R assets/. www/assets/
 
       - name: Generate Android project
