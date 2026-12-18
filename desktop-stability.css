@@ -112,7 +112,7 @@
 
 /* UPLAND 3.0.9 — grouped navigation, fewer visible choices */
 #app-view #main-nav .nav-group{position:relative;display:block;flex:0 0 auto;min-width:0}
-#app-view #main-nav .nav-group-toggle{list-style:none;display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:9px 12px;border:1px solid transparent;border-radius:9px;background:transparent;color:#c3cad4;font:750 11px/1.4 inherit;white-space:nowrap;cursor:pointer;user-select:none}
+#app-view #main-nav .nav-group-toggle{list-style:none;display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:9px 12px;border:1px solid transparent;border-radius:9px;background:transparent;color:#c3cad4;font-family:inherit;font-size:11px;font-weight:750;line-height:1.4;white-space:nowrap;cursor:pointer;user-select:none}
 #app-view #main-nav .nav-group-toggle::-webkit-details-marker{display:none}
 #app-view #main-nav .nav-group-toggle:hover,#app-view #main-nav .nav-group[open]>.nav-group-toggle{background:#ffffff12;color:#fff}
 #app-view #main-nav .nav-group.has-active>.nav-group-toggle{background:#f0f2ff;border-color:#fff;color:#2849b7;box-shadow:0 3px 0 #e66c4e}
