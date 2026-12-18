@@ -46,7 +46,7 @@ function applyPrefs(){
 }
 function exportBackup(){
  const state=window.__UPLAND_STATE||{},uid=user()?.id||"guest",local={};
- for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||/supabase|auth-token|access_token|refresh_token/i.test(k))continue;if(/^(upland_|mmd_|theme|appearance|planner)/i.test(k))local[k]=localStorage.getItem(k)}
+ for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||/supabase|auth-token|access_token|refresh_token|session_v1|personal-session/i.test(k))continue;const value=localStorage.getItem(k);try{const parsed=JSON.parse(value);if(parsed?.access_token||parsed?.refresh_token||parsed?.session?.access_token)continue}catch(_){}if(/^(upland_|mmd_|theme|appearance|planner)/i.test(k))local[k]=value}
  const payload={format:"UPLAND-LOCAL-BACKUP",schema:1,createdAt:new Date().toISOString(),accountId:uid,warning:"این فایل شامل داده‌های محلی این مرورگر است و نسخهٔ کامل پایگاه دادهٔ آنلاین نیست.",localStorage:local,personalPreferences:readPrefs(),snapshot:{tasks:state.tasks||[],routines:state.routines||[],settings:state.settings||{}}};
  const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="upland-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);toast("فایل پشتیبان محلی آماده شد.");
 }
@@ -55,7 +55,7 @@ async function importBackup(e){
  if(file.size>8*1024*1024){toast("حجم فایل پشتیبان بیش از حد مجاز است.");e.target.value="";return}
  const reader=new FileReader();reader.onload=async()=>{try{
   const data=JSON.parse(reader.result);if(data.format!=="UPLAND-LOCAL-BACKUP"||data.schema!==1||!data.localStorage)throw new Error("ساختار فایل پشتیبان معتبر نیست.");
-  const uid=user()?.id||"guest";if(data.accountId&&data.accountId!==uid&&!confirm("این فایل برای حساب دیگری تهیه شده است. فقط داده‌های محلی قابل بازیابی وارد این مرورگر می‌شوند؛ ادامه می‌دهی؟"))return;
+  const uid=user()?.id||"guest";if(data.accountId&&data.accountId!==uid&&!confirm("این فایل برای حساب دیگری تهیه شده است. وظایف، برنامه‌ها و تنظیمات آن به حساب فعلی منتقل می‌شوند؛ ادامه می‌دهی؟"))return;
   if(!confirm("بازیابی، داده‌های محلی را جایگزین و وظایف، برنامه‌های ثابت و تنظیمات پشتیبان را با داده‌های حساب فعلی ادغام/به‌روزرسانی می‌کند؛ رکوردهای فعلی حذف نمی‌شوند. ادامه می‌دهی؟"))return;
   const state=window.__UPLAND_STATE,db=state?.db,accountId=state?.currentUser?.id;
   if(!db||!accountId)throw new Error("برای بازیابی اطلاعات آنلاین ابتدا وارد حساب شو.");
@@ -63,7 +63,7 @@ async function importBackup(e){
   if(data.snapshot?.tasks?.length){const rows=remap(data.snapshot.tasks);if(rows.some(x=>!x.id))throw new Error("یکی از وظایف فایل پشتیبان شناسه معتبر ندارد.");const result=await db.from("study_tasks").upsert(rows,{onConflict:"id"});if(result.error)throw result.error}
   if(data.snapshot?.routines?.length){const rows=remap(data.snapshot.routines);if(rows.some(x=>!x.id))throw new Error("یکی از برنامه‌های ثابت فایل پشتیبان شناسه معتبر ندارد.");const result=await db.from("routines").upsert(rows,{onConflict:"id"});if(result.error)throw result.error}
   if(data.snapshot?.settings&&Object.keys(data.snapshot.settings).length){const row={...data.snapshot.settings,user_id:accountId};const result=await db.from("planner_settings").upsert(row,{onConflict:"user_id"});if(result.error)throw result.error}
-  for(const [k,v] of Object.entries(data.localStorage)){if(/supabase|auth-token|access_token|refresh_token/i.test(k))continue;if(/^(upland_|mmd_|theme|appearance|planner)/i.test(k))localStorage.setItem(k,String(v))}
+  for(const [k,v] of Object.entries(data.localStorage)){if(/supabase|auth-token|access_token|refresh_token|session_v1|personal-session/i.test(k))continue;try{const parsed=JSON.parse(String(v));if(parsed?.access_token||parsed?.refresh_token||parsed?.session?.access_token)continue}catch(_){}if(/^(upland_|mmd_|theme|appearance|planner)/i.test(k))localStorage.setItem(k,String(v))}
   if(data.personalPreferences&&typeof data.personalPreferences==="object")savePrefs(data.personalPreferences);
   toast("بازیابی و ادغام اطلاعات پشتیبان انجام شد؛ صفحه دوباره بارگذاری می‌شود.");setTimeout(()=>location.reload(),900);
  }catch(err){toast(err.message||"خواندن فایل ناموفق بود.")}finally{e.target.value=""}};reader.readAsText(file);
