@@ -72,8 +72,8 @@ function wireSearch(){
 function renderSearch(q){
  const el=$("uac-search-results"),term=q.trim().toLocaleLowerCase("fa");if(!term){el.innerHTML="<p>برای شروع، نام چیزی را بنویس.</p>";return}
  const items=[...document.querySelectorAll("#main-nav [data-page]")].filter(b=>b.dataset.page).map(b=>({page:b.dataset.page,label:b.innerText.trim(),desc:"رفتن به بخش"}));
- const pages=[...document.querySelectorAll("#app-view .page")].map(p=>({page:p.id.replace(/^page-/,""),label:p.querySelector("h1,h2,h3")?.innerText||p.id,desc:(p.innerText||"").slice(0,110)}));
- const all=[...items,...pages].filter((x,i,a)=>a.findIndex(y=>y.page===x.page)===i).filter(x=>(x.label+" "+x.desc).toLocaleLowerCase("fa").includes(term)).slice(0,12);
+ const pages=[...document.querySelectorAll("#app-view .page")].map(p=>{const content=p.innerText||"";const at=content.toLocaleLowerCase("fa").indexOf(term);return {page:p.id.replace(/^page-/,""),label:p.querySelector("h1,h2,h3")?.innerText||p.id,content,desc:at>=0?content.slice(Math.max(0,at-45),at+100):content.slice(0,110)}});
+ const all=[...items,...pages].filter((x,i,a)=>a.findIndex(y=>y.page===x.page)===i).filter(x=>(x.label+" "+(x.content||x.desc)).toLocaleLowerCase("fa").includes(term)).slice(0,12);
  el.innerHTML=all.length?all.map(x=>'<button type="button" data-uac-result data-page="'+esc(x.page)+'"><b>'+esc(x.label)+'</b><small>'+esc(x.desc)+'</small></button>').join(""):"<p>نتیجه‌ای پیدا نشد.</p>";
 }
 function noticeKey(){return "upland_notice_read_"+(user()?.id||"guest")}
@@ -81,6 +81,6 @@ function getNotices(){return (window.__announcements||[]).map(x=>({id:String(x.i
 function wireNotices(){
  $("upland-notice-open").addEventListener("click",()=>{$("notification-toggle")?.click()});
 }
-document.addEventListener("DOMContentLoaded",()=>{inject();const obs=new MutationObserver(()=>{if($("page-admin")&&!$("upland-admin-dashboard"))buildAdminDashboard();if($("page-settings")&&!$("uac-personal-settings"))buildPersonalSettings()});if($("app-view"))obs.observe($("app-view"),{childList:true,subtree:true});});
+document.addEventListener("DOMContentLoaded",()=>{inject();const obs=new MutationObserver(records=>{if($("page-admin")&&!$("upland-admin-dashboard"))buildAdminDashboard();if($("page-settings")&&!$("uac-personal-settings"))buildPersonalSettings();if(records.some(r=>r.target.id==="admin-users"||r.target.id==="admin-users"||r.target.id==="announcement-list"))renderAdminStats()});if($("app-view"))obs.observe($("app-view"),{childList:true,subtree:true});});
 window.addEventListener("load",()=>{setTimeout(()=>{if($("upland-command-bar"))renderAdminStats()},800)});
 })();
