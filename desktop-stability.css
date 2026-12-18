@@ -1,11 +1,13 @@
-/* UPLAND desktop layout stabilizer — Windows / laptop / wide browser */
-@media (min-width:901px){
-  html,body{width:100%;min-width:0;overflow-x:hidden}
+/* UPLAND 3.0.8 — one responsive shell.
+   Desktop navigation stays in the top bar; the mobile drawer starts at 850px,
+   matching upland-experience.css and upland-reframe.css. */
+@media (min-width:851px){
+  html,body{width:100%;min-width:0;overflow-x:clip}
   #app-view.app-shell:not(.hidden){
     display:grid!important;
-    direction:rtl!important;
-    grid-template-columns:270px minmax(0,1fr)!important;
-    grid-template-areas:"sidebar main"!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:auto minmax(0,1fr)!important;
+    grid-template-areas:"sidebar" "main"!important;
     align-items:start!important;
     gap:0!important;
     width:100%!important;
@@ -17,35 +19,36 @@
   #app-view>.sidebar{
     grid-area:sidebar!important;
     position:sticky!important;
-    inset-block-start:0!important;
-    inset-inline:auto!important;
-    width:270px!important;
+    top:0!important;
+    inset-inline:0!important;
+    width:100%!important;
     min-width:0!important;
-    max-width:270px!important;
-    height:100vh!important;
-    height:100dvh!important;
-    min-height:0!important;
+    max-width:none!important;
+    height:auto!important;
+    min-height:82px!important;
     margin:0!important;
-    padding:22px 16px!important;
-    display:flex!important;
-    flex-direction:column!important;
-    align-self:start!important;
-    overflow-x:hidden!important;
-    overflow-y:auto!important;
+    padding:12px clamp(16px,4vw,58px)!important;
+    display:grid!important;
+    grid-template-columns:auto minmax(0,1fr) auto!important;
+    align-items:center!important;
+    gap:clamp(10px,2vw,26px)!important;
+    overflow:visible!important;
     transform:none!important;
-    z-index:20!important;
+    z-index:90!important;
+    box-sizing:border-box!important;
   }
-  #app-view>.sidebar .brand{flex:0 0 auto!important;min-width:0!important}
+  #app-view>.sidebar .brand{min-width:0!important;flex:0 1 auto!important}
   #app-view>.sidebar #main-nav{
     display:flex!important;
     flex:1 1 auto!important;
-    flex-direction:column!important;
-    align-items:stretch!important;
+    flex-direction:row!important;
+    align-items:center!important;
+    justify-content:center!important;
     width:100%!important;
     min-width:0!important;
     max-height:none!important;
-    overflow-x:hidden!important;
-    overflow-y:auto!important;
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
     position:static!important;
     opacity:1!important;
     visibility:visible!important;
@@ -53,22 +56,27 @@
     pointer-events:auto!important;
     background:transparent!important;
     box-shadow:none!important;
+    scrollbar-width:thin!important;
   }
   #app-view>.sidebar #main-nav .nav-link{
-    width:100%!important;
+    display:inline-flex!important;
+    flex:0 0 auto!important;
     min-width:0!important;
-    white-space:normal!important;
-    justify-content:flex-start!important;
-    text-align:right!important;
+    max-width:100%!important;
+    white-space:nowrap!important;
+    justify-content:center!important;
   }
+  #app-view>.sidebar .sidebar-bottom{min-width:0!important;margin:0!important}
   #app-view>.main{
     grid-area:main!important;
+    grid-row:2!important;
+    grid-column:1!important;
     width:100%!important;
     min-width:0!important;
     max-width:none!important;
     margin:0!important;
-    padding:28px clamp(22px,3vw,54px) 56px!important;
-    overflow-x:hidden!important;
+    padding:26px clamp(16px,3vw,48px) 70px!important;
+    overflow-x:clip!important;
     box-sizing:border-box!important;
   }
   #app-view .page{
@@ -78,39 +86,26 @@
     margin-inline:auto!important;
     box-sizing:border-box!important;
   }
-  #app-view .page *{min-width:0}
-  #app-view .topbar{
-    width:100%!important;
-    min-width:0!important;
-    flex-wrap:wrap!important;
-    gap:12px!important;
-  }
-  #app-view .section-head{
-    width:100%!important;
-    min-width:0!important;
-    flex-wrap:wrap!important;
-    align-items:center!important;
-    gap:12px!important;
-  }
+  #app-view .topbar{width:100%!important;min-width:0!important;flex-wrap:wrap!important;gap:12px!important}
+  #app-view .section-head{width:100%!important;min-width:0!important;flex-wrap:wrap!important;gap:12px!important}
   #app-view .stats-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
   #app-view #mobile-dock{display:none!important}
   #app-view footer{width:100%!important;max-width:1440px!important;margin-inline:auto!important}
 }
-@media (min-width:901px) and (max-width:1100px){
-  #app-view.app-shell:not(.hidden){grid-template-columns:226px minmax(0,1fr)!important}
-  #app-view>.sidebar{width:226px!important;max-width:226px!important;padding:18px 12px!important}
-  #app-view>.main{padding:22px 20px 44px!important}
+@media (min-width:851px) and (max-width:1120px){
+  #app-view>.sidebar{grid-template-columns:auto minmax(0,1fr)!important;gap:12px!important}
+  #app-view>.sidebar .sidebar-bottom{display:none!important}
+  #app-view>.sidebar #main-nav{justify-content:flex-start!important}
+  #app-view>.sidebar #main-nav .nav-link{padding:8px 9px!important;font-size:10px!important}
+}
+@media (min-width:851px) and (max-width:980px){
   #app-view .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #app-view .reframe-quick-row{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #app-view .reframe-dashboard-grid{grid-template-columns:minmax(0,1fr)!important}
+  #app-view .reframe-hero{grid-template-columns:minmax(0,1.2fr) minmax(190px,.8fr)!important;gap:14px!important;padding-inline:22px!important}
 }
-@media (min-width:1101px) and (max-width:1350px){
-  #app-view.app-shell:not(.hidden){grid-template-columns:250px minmax(0,1fr)!important}
-  #app-view>.sidebar{width:250px!important;max-width:250px!important}
-  #app-view>.main{padding-inline:26px!important}
-}
-@media (min-width:901px) and (max-height:650px){
-  #app-view>.sidebar{height:100vh!important;overflow-y:auto!important}
-  #app-view>.main{padding-top:18px!important}
-}
-@media (max-width:900px){
-  #app-view.app-shell:not(.hidden){display:block!important;grid-template-columns:minmax(0,1fr)!important}
+@media (max-width:850px){
+  #app-view.app-shell:not(.hidden){display:block!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important;min-height:100dvh!important}
+  #app-view>.main{width:100%!important;min-width:0!important;max-width:none!important;box-sizing:border-box!important}
+  #app-view .page{width:100%!important;min-width:0!important;max-width:none!important;box-sizing:border-box!important}
 }
