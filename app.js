@@ -21,6 +21,7 @@ if(window.jalaliDatepicker){window.jalaliDatepicker.startWatch({persianDigits:tr
 const fa = (n) => new Intl.NumberFormat("fa-IR").format(n);
 const weekdays = ["یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه","شنبه"];
 let currentUser = null, profile = null, tasks = [], routines = [], settings = {}, taskFilter = "all";
+Object.defineProperty(window,"__UPLAND_STATE",{configurable:true,get:()=>({currentUser,profile,tasks,routines,settings})});
 let approvalMonitorTimer=null;
 function watchApprovalStatus(){
  if(approvalMonitorTimer)clearInterval(approvalMonitorTimer);
